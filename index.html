@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PAF-IAST Internship Registration Portal</title>
+  <meta name="description" content="Secure Online Internship Registration Portal for PAF-IAST students. Register with multi-level form validation and data integrity."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div id="progressBar"></div>
+
+  <!-- Background Orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-icon">🎓</div>
+        <div>
+          <div class="logo-text">PAF-IAST</div>
+          <div class="logo-sub">Internship Registration Portal</div>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Secure &amp; Encrypted
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-container">
+
+    <!-- Hero -->
+    <section class="hero-section reveal">
+      <h1 class="hero-title">Apply for Internship</h1>
+      <p class="hero-desc">Complete all fields below. All data is validated client-side and server-side for maximum security.</p>
+      <div class="security-pills">
+        <span class="pill">🔒 JS Validation</span>
+        <span class="pill">🛡️ PHP Server-Side</span>
+        <span class="pill">🗄️ MySQL DB</span>
+        <span class="pill">⚡ AJAX Email Check</span>
+      </div>
+    </section>
+
+    <!-- FORM CARD -->
+    <section class="form-section reveal">
+      <form id="registrationForm" action="register.php" method="POST" enctype="multipart/form-data" novalidate>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="step-item active" id="step-indicator-1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Identity</div>
+          </div>
+          <div class="step-divider"></div>
+          <div class="step-item" id="step-indicator-2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Credentials</div>
+          </div>
+          <div class="step-divider"></div>
+          <div class="step-item" id="step-indicator-3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Academic</div>
+          </div>
+          <div class="step-divider"></div>
+          <div class="step-item" id="step-indicator-4">
+            <div class="step-circle">4</div>
+            <div class="step-label">Resume</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: Identity -->
+        <div class="form-step active" id="step-1">
+          <h2 class="step-heading">Personal Information</h2>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="student_id">Student ID <span class="req">*</span></label>
+              <input type="text" id="student_id" name="student_id" placeholder="FA21-BCS-001" autocomplete="off" required/>
+              <span class="field-hint">Format: FA21-BCS-001</span>
+              <span class="field-error" id="err-student_id"></span>
+            </div>
+            <div class="field-group">
+              <label for="full_name">Full Name <span class="req">*</span></label>
+              <input type="text" id="full_name" name="full_name" placeholder="Muhammad Ali" required/>
+              <span class="field-error" id="err-full_name"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="cnic">CNIC <span class="req">*</span></label>
+              <input type="text" id="cnic" name="cnic" placeholder="12345-1234567-1" maxlength="15" required/>
+              <span class="field-hint">Format: 12345-1234567-1</span>
+              <span class="field-error" id="err-cnic"></span>
+            </div>
+            <div class="field-group">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="text" id="phone" name="phone" placeholder="03xxxxxxxxx" maxlength="11" required/>
+              <span class="field-hint">Format: 03xxxxxxxxx</span>
+              <span class="field-error" id="err-phone"></span>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <div></div>
+            <button type="button" class="btn-next" onclick="nextStep(1)">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Credentials -->
+        <div class="form-step" id="step-2">
+          <h2 class="step-heading">Account Credentials</h2>
+
+          <div class="field-group full-width">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <div class="input-with-status">
+              <input type="email" id="email" name="email" placeholder="student@paf-iast.edu.pk" required/>
+              <span class="email-status" id="emailStatus"></span>
+            </div>
+            <span class="field-hint">We'll check if this email is already registered</span>
+            <span class="field-error" id="err-email"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="password">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" placeholder="Min 8 chars" required/>
+                <button type="button" class="toggle-pw" onclick="togglePw('password')" aria-label="Toggle password visibility">👁️</button>
+              </div>
+              <div class="pw-strength" id="pwStrength">
+                <div class="pw-bar" id="pwBar"></div>
+              </div>
+              <div class="pw-criteria" id="pwCriteria">
+                <span id="crit-len">✗ 8+ characters</span>
+                <span id="crit-upper">✗ Uppercase</span>
+                <span id="crit-lower">✗ Lowercase</span>
+                <span id="crit-num">✗ Number</span>
+                <span id="crit-special">✗ Special char</span>
+              </div>
+              <span class="field-error" id="err-password"></span>
+            </div>
+            <div class="field-group">
+              <label for="confirm_password">Confirm Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat password" required/>
+                <button type="button" class="toggle-pw" onclick="togglePw('confirm_password')" aria-label="Toggle confirm password visibility">👁️</button>
+              </div>
+              <span class="field-error" id="err-confirm_password"></span>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep(2)">&larr; Back</button>
+            <button type="button" class="btn-next" onclick="nextStep(2)">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Academic Info -->
+        <div class="form-step" id="step-3">
+          <h2 class="step-heading">Academic Information</h2>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="department">Department <span class="req">*</span></label>
+              <select id="department" name="department" required>
+                <option value="">-- Select Department --</option>
+                <option value="BCS">BS Computer Science</option>
+                <option value="BSE">BS Software Engineering</option>
+                <option value="BEE">BS Electrical Engineering</option>
+                <option value="BME">BS Mechanical Engineering</option>
+                <option value="BBA">BBA</option>
+                <option value="MBA">MBA</option>
+              </select>
+              <span class="field-error" id="err-department"></span>
+            </div>
+            <div class="field-group">
+              <label for="cgpa">CGPA <span class="req">*</span></label>
+              <input type="number" id="cgpa" name="cgpa" placeholder="0.00 – 4.00" step="0.01" min="0" max="4" required/>
+              <span class="field-hint">Must be between 0.00 and 4.00</span>
+              <span class="field-error" id="err-cgpa"></span>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep(3)">&larr; Back</button>
+            <button type="button" class="btn-next" onclick="nextStep(3)">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Resume Upload -->
+        <div class="form-step" id="step-4">
+          <h2 class="step-heading">Resume Upload</h2>
+
+          <div class="field-group full-width">
+            <label for="resume">Resume (PDF only, max 2MB) <span class="req">*</span></label>
+            <div class="file-drop-zone" id="dropZone">
+              <input type="file" id="resume" name="resume" accept=".pdf" required/>
+              <div class="file-drop-content" id="dropContent">
+                <div class="file-drop-icon">📄</div>
+                <div class="file-drop-text">Drag &amp; drop your PDF here</div>
+                <div class="file-drop-sub">or click to browse</div>
+              </div>
+            </div>
+            <span class="field-hint">Only .pdf files under 2MB are accepted</span>
+            <span class="field-error" id="err-resume"></span>
+          </div>
+
+          <!-- Summary Review -->
+          <div class="review-box" id="reviewBox">
+            <h3>📋 Review Your Details</h3>
+            <div class="review-grid" id="reviewContent"></div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep(4)">&larr; Back</button>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="submit-text">Submit Registration</span>
+              <span class="submit-spinner" id="submitSpinner" hidden>⏳</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Success State -->
+        <div class="form-success" id="formSuccess" hidden>
+          <div class="success-icon">🎉</div>
+          <h2>Registration Submitted!</h2>
+          <p>Your internship application has been received. You'll get a confirmation on your email.</p>
+          <button type="button" onclick="resetForm()" class="btn-next">Submit Another</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- SECURITY INFO SECTION -->
+    <section class="security-section reveal">
+      <h2 class="section-title">Security Overview</h2>
+      <div class="security-grid">
+        <div class="sec-card">
+          <div class="sec-icon">⚡</div>
+          <h3>JS Disabled?</h3>
+          <p>The PHP server independently re-validates all fields. The form uses <code>novalidate</code> only to show custom UI errors — server will always re-check everything regardless of JS.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon">🛡️</div>
+          <h3>SQL Injection Prevention</h3>
+          <p>All database queries use <b>PDO Prepared Statements</b> with bound parameters, so user input is never interpolated directly into SQL strings.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon">🔐</div>
+          <h3>XSS Prevention</h3>
+          <p>All output is escaped with <code>htmlspecialchars()</code>. User-supplied content is never echoed raw into the HTML, preventing Cross-Site Scripting attacks.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon">📂</div>
+          <h3>.php Renamed as .pdf</h3>
+          <p>The server validates both MIME type (<code>application/pdf</code>) via <code>finfo</code> and file extension. Only true PDF binary content is accepted; renamed scripts are rejected.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>&copy; 2025 PAF-IAST &mdash; Internship Registration Portal &mdash; Secure Multi-Level Validation System</p>
+  </footer>
+
+  <script src="validate.js"></script>
+</body>
+</html>
